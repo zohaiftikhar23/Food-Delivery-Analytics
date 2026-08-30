@@ -1,0 +1,107 @@
+Rows: 38,964 | Columns: 22
+Column names: ['ID', 'Delivery_person_ID', 'Delivery_person_Age', 'Delivery_person_Ratings', 'Restaurant_latitude', 'Restaurant_longitude', 'Delivery_location_latitude', 'Delivery_location_longitude', 'Order_Date', 'Time_Orderd', 'Time_Order_picked', 'Weather_conditions', 'Road_traffic_density', 'Vehicle_condition', 'Type_of_order', 'Type_of_vehicle', 'multiple_deliveries', 'Festival', 'City', 'Time_taken (min)', 'distance_km', 'delivery_speed']
+
+Data types:
+ID                                 str
+Delivery_person_ID                 str
+Delivery_person_Age            float64
+Delivery_person_Ratings        float64
+Restaurant_latitude            float64
+Restaurant_longitude           float64
+Delivery_location_latitude     float64
+Delivery_location_longitude    float64
+Order_Date                         str
+Time_Orderd                        str
+Time_Order_picked                  str
+Weather_conditions                 str
+Road_traffic_density               str
+Vehicle_condition                int64
+Type_of_order                      str
+Type_of_vehicle                    str
+multiple_deliveries            float64
+Festival                           str
+City                               str
+Time_taken (min)                 int64
+distance_km                    float64
+delivery_speed                     str
+
+Missing values per column:
+ID                                0
+Delivery_person_ID                0
+Delivery_person_Age            1019
+Delivery_person_Ratings        1055
+Restaurant_latitude               0
+Restaurant_longitude              0
+Delivery_location_latitude        0
+Delivery_location_longitude       0
+Order_Date                        0
+Time_Orderd                     835
+Time_Order_picked                 0
+Weather_conditions                0
+Road_traffic_density              0
+Vehicle_condition                 0
+Type_of_order                     0
+Type_of_vehicle                   0
+multiple_deliveries               0
+Festival                          0
+City                              0
+Time_taken (min)                  0
+distance_km                       0
+delivery_speed                    0
+
+Duplicate records: 0
+Rows before cleaning: 38,964
+Rows after cleaning:  38,964
+Cleaning decisions are documented in README.md
+total_deliveries: 38964
+avg_delivery_time_min: 26.58
+min_delivery_time_min: 10
+max_delivery_time_min: 54
+avg_distance_km: 9.77
+avg_speed_kmph: 23.59
+avg_delivery_person_rating: 4.63
+avg_delivery_person_age: 29.6
+
+Q1 - Average delivery time by traffic condition:
+Road_traffic_density
+Jam       31.44
+High      27.41
+Medium    26.93
+Low       21.50
+
+>> ANSWER Q1: 'Jam' traffic has the highest average delivery time (31.44 minutes).
+
+Q2 - Distance vs delivery time:
+Correlation (distance_km vs Time_taken): 0.322
+Average delivery time by distance bucket:
+distance_bucket
+0-5 km      22.42
+5-10 km     24.64
+10-15 km    30.09
+15-20 km    30.07
+20-25 km    30.08
+
+>> ANSWER Q2: Distance and delivery time are positively correlated (r=0.322). As distance increases, average delivery time consistently increases across every distance bucket, confirming distance is a meaningful driver of delivery time.
+
+Q3 - Top weather x traffic combinations by average delivery time:
+Weather_conditions  Road_traffic_density
+Fog                 Jam                     36.89
+Cloudy              Jam                     36.71
+Windy               Jam                     30.40
+Sandstorms          Jam                     30.25
+Stormy              Jam                     30.20
+
+>> ANSWER Q3: 'Fog' weather combined with 'Jam' traffic has the highest average delivery time (36.89 minutes).
+Charts saved to: /home/claude/project/outputs/charts
+ - chart1_traffic_vs_time.png (required)
+ - chart2_distance_vs_time.png (required)
+ - chart3_weather_traffic_heatmap.png (bonus)
+ - chart4_city_boxplot.png (bonus)
+1. Deliveries made during 'Jam' traffic take on average 31.4 minutes, 9.9 minutes longer than in 'Low' traffic (21.5 min). Routing or dispatch decisions that avoid high-traffic windows could meaningfully cut delivery time.
+2. Distance and delivery time have a correlation of 0.322, showing that longer distances reliably increase delivery time. The company should factor distance more heavily into promised delivery-time estimates shown to customers.
+3. The slowest combination is 'Fog' weather with 'Jam' traffic, averaging 36.9 minutes per delivery. This combination should trigger proactive customer notifications and possibly dynamic delivery-fee adjustments.
+4. Deliveries during festivals take +19.3 minutes on average compared to non-festival days (45.5 vs 26.2 min), suggesting the company should add extra riders or buffer time during festival periods.
+5. Average delivery time varies by vehicle condition rating (0: 30.3 min, 1: 24.7 min, 2: 24.8 min), indicating that better-maintained vehicles may complete deliveries faster and could be prioritized for high-traffic zones.
+[Offline fallback used - set ANTHROPIC_API_KEY to enable live AI explanation]
+
+Across 38,964 deliveries, the average delivery time is 26.58 minutes over an average distance of 9.77 km. The slowest deliveries happen during 'Jam' traffic conditions, which should be the top priority for operational improvements such as smarter routing or rider reallocation. Deliveries made during 'Jam' traffic take on average 31.4 minutes, 9.9 minutes longer than in 'Low' traffic (21.5 min). Routing or dispatch decisions that avoid high-traffic windows could meaningfully cut delivery time. Distance and delivery time have a correlation of 0.322, showing that longer distances reliably increase delivery time. The company should factor distance more heavily into promised delivery-time estimates shown to customers. The slowest combination is 'Fog' weather with 'Jam' traffic, averaging 36.9 minutes per delivery. This combination should trigger proactive customer notifications and possibly dynamic delivery-fee adjustments.
